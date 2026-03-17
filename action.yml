@@ -1,0 +1,37 @@
+name: Commit Message AI
+description: Stop writing commit messages manually. Generate AI commit messages from git diffs.
+author: OpenAI Codex
+
+inputs:
+  github-token:
+    description: GitHub token used to fetch commit diff details from the GitHub API.
+    required: true
+  openai-api-key:
+    description: OpenAI API key used to generate the commit message.
+    required: false
+  model:
+    description: OpenAI model to use for commit message generation.
+    required: false
+    default: gpt-4.1-mini
+  mode:
+    description: Output mode (suggest | commit)
+    required: false
+    default: suggest
+  debug:
+    description: Enable verbose debug logging (true | false)
+    required: false
+    default: false
+
+outputs:
+  commit-message:
+    description: Suggested commit message in Conventional Commits format.
+  status:
+    description: Whether the commit message was generated via OpenAI, fallback logic, or skipped.
+
+runs:
+  using: node20
+  main: dist/index.js
+
+branding:
+  color: green
+  icon: git-commit
